@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import {
   AlertTriangle,
   Compass,
+  Database,
   Dna,
   ExternalLink,
   MapPin,
@@ -15,6 +16,7 @@ import QrCodeBox from './QrCodeBox';
 import { RARITY_CATEGORIES } from '../data/reference';
 
 const CATEGORY_MAP = Object.fromEntries(RARITY_CATEGORIES.map((c) => [c.code, c]));
+const fmt = (n) => Number(n).toLocaleString('ru-RU');
 
 export default function SpeciesModal({ species, onClose }) {
   useEffect(() => {
@@ -179,6 +181,74 @@ export default function SpeciesModal({ species, onClose }) {
               </div>
               <p className="text-sm leading-relaxed text-[#141816]/90">{species.threats}</p>
             </div>
+
+            {species.external && (species.external.gbifKey || species.external.inatTaxonId) && (
+              <div className="rounded-sm border border-[#E5E2DC] bg-white p-4">
+                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#141816]">
+                  <Database className="h-4 w-4" />
+                  <span>Халықаралық дерекқор көрсеткіштері</span>
+                </div>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs sm:grid-cols-3">
+                  {species.external.family && (
+                    <div>
+                      <dt className="text-[10px] uppercase tracking-wider text-[#525B56]">Тұқымдасы (GBIF)</dt>
+                      <dd className="font-serif-editorial text-sm font-semibold italic text-[#2D4F3E]">{species.external.family}</dd>
+                    </div>
+                  )}
+                  {species.external.className && (
+                    <div>
+                      <dt className="text-[10px] uppercase tracking-wider text-[#525B56]">Класы</dt>
+                      <dd className="font-serif-editorial text-sm font-semibold italic text-[#141816]">{species.external.className}</dd>
+                    </div>
+                  )}
+                  {species.external.gbifOccKZ != null && (
+                    <div>
+                      <dt className="text-[10px] uppercase tracking-wider text-[#525B56]">GBIF: Қазақстандағы тіркеулер</dt>
+                      <dd className="font-mono text-sm font-bold text-[#141816]">{fmt(species.external.gbifOccKZ)}</dd>
+                    </div>
+                  )}
+                  {species.external.gbifOccWorld != null && (
+                    <div>
+                      <dt className="text-[10px] uppercase tracking-wider text-[#525B56]">GBIF: Әлемдегі тіркеулер</dt>
+                      <dd className="font-mono text-sm font-bold text-[#141816]">{fmt(species.external.gbifOccWorld)}</dd>
+                    </div>
+                  )}
+                  {species.external.inatObsKZ != null && (
+                    <div>
+                      <dt className="text-[10px] uppercase tracking-wider text-[#525B56]">iNaturalist: Қазақстандағы бақылаулар</dt>
+                      <dd className="font-mono text-sm font-bold text-[#141816]">{fmt(species.external.inatObsKZ)}</dd>
+                    </div>
+                  )}
+                  {species.external.inatObsWorld != null && (
+                    <div>
+                      <dt className="text-[10px] uppercase tracking-wider text-[#525B56]">iNaturalist: Әлемдегі бақылаулар</dt>
+                      <dd className="font-mono text-sm font-bold text-[#141816]">{fmt(species.external.inatObsWorld)}</dd>
+                    </div>
+                  )}
+                </dl>
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-[#E5E2DC] pt-3">
+                  {species.external.gbifUrl && (
+                    <a href={species.external.gbifUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-sm border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#141816] hover:border-[#141816]">
+                      GBIF түр беті <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {species.external.inatUrl && (
+                    <a href={species.external.inatUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-sm border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#141816] hover:border-[#141816]">
+                      iNaturalist таксоны <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  <a href={`https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(species.nameLat)}&title=Special:MediaSearch&type=image`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-sm border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#141816] hover:border-[#141816]">
+                    Wikimedia Commons суреттері <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+                {species.photoAttribution && (
+                  <p className="mt-3 text-[10px] leading-relaxed text-[#525B56]">
+                    Фото: {species.photoAttribution}
+                    {species.photoLicense ? ` • Лицензия: ${species.photoLicense.toUpperCase()}` : ''} • Дереккөз: {species.photoSource}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right Column: Scientific Fact Callout + Working QR Code */}

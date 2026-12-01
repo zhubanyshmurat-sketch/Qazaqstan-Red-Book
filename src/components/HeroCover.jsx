@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowDownRight, Check, Edit3, RotateCcw } from 'lucide-react';
+import { FAUNA_SPECIES, FLORA_SPECIES } from '../data/species';
+
+const N_FAUNA = FAUNA_SPECIES.length;
+const N_FLORA = FLORA_SPECIES.length;
 
 const DEFAULT_AUTHOR_INFO = {
   authors: 'Биология және экология ғылыми-зерттеу тобы',
@@ -94,14 +98,14 @@ export default function HeroCover() {
                 href="#fauna"
                 className="inline-flex items-center gap-2 rounded-sm bg-[#B91C1C] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#991B1B]"
               >
-                <span>Жануарлар каталогы (20)</span>
+                <span>Жануарлар каталогы ({N_FAUNA})</span>
                 <ArrowDownRight className="h-4 w-4" />
               </a>
               <a
                 href="#flora"
                 className="inline-flex items-center gap-2 rounded-sm bg-[#2D4F3E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#223C2F]"
               >
-                <span>Өсімдіктер каталогы (20)</span>
+                <span>Өсімдіктер каталогы ({N_FLORA})</span>
                 <ArrowDownRight className="h-4 w-4" />
               </a>
               <a
@@ -257,8 +261,8 @@ export default function HeroCover() {
         {/* Bottom Editorial Metrics Bar */}
         <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
           {[
-            { value: '40', label: 'Толық ғылыми төлқұжат' },
-            { value: '20 + 20', label: 'Сирек жануар мен өсімдік' },
+            { value: String(N_FAUNA + N_FLORA), label: 'Толық ғылыми төлқұжат' },
+            { value: `${N_FAUNA} + ${N_FLORA}`, label: 'Сирек жануар мен өсімдік' },
             { value: '7 аймақ', label: 'Экологиялық таралу картасы' },
             { value: '11 бөлім', label: 'Академиялық құрылым' },
           ].map((stat) => (

@@ -91,7 +91,7 @@ export default function ConclusionSection({ onPrintAll }) {
             <strong className="font-serif-editorial text-sm text-[#141816]">ҚЫЗЫЛ КІТАП</strong> —
             Қазақстанның сирек өсімдіктері мен жануарларының цифрлық энциклопедиясы
           </div>
-          <div>Барлық 40 түр ғылыми деректер мен GBIF / IUCN тізілімдеріне сәйкестендірілген.</div>
+          <div>Барлық 70 түр iNaturalist, GBIF және Wikimedia Commons дерекқорларымен сәйкестендірілген.</div>
         </footer>
       </div>
     </section>

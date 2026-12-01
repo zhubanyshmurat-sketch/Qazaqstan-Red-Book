@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { BookOpen, Menu, Printer, X } from 'lucide-react';
+import { FAUNA_SPECIES, FLORA_SPECIES } from '../data/species';
 
 const NAV_ITEMS = [
   { href: '#cover', label: 'Мұқаба' },
   { href: '#intro', label: 'Кіріспе' },
-  { href: '#fauna', label: 'Жануарлар (20)' },
-  { href: '#flora', label: 'Өсімдіктер (20)' },
+  { href: '#fauna', label: `Жануарлар (${FAUNA_SPECIES.length})` },
+  { href: '#flora', label: `Өсімдіктер (${FLORA_SPECIES.length})` },
   { href: '#map', label: 'Карта' },
   { href: '#curiosities', label: 'Деректер' },
   { href: '#qr-hub', label: 'QR-орталық' },

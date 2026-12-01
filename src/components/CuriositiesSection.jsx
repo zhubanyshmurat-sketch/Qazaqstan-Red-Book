@@ -40,9 +40,9 @@ export default function CuriositiesSection({ allSpecies, onSelectSpecies }) {
           <div className="no-print flex flex-wrap gap-1.5">
             {[
               { id: 'featured', label: 'Таңдаулы (8)' },
-              { id: 'fauna', label: 'Жануарлар (20)' },
-              { id: 'flora', label: 'Өсімдіктер (20)' },
-              { id: 'all', label: 'Барлығы (40)' },
+              { id: 'fauna', label: `Жануарлар (${allSpecies.filter((s) => s.type === 'fauna').length})` },
+              { id: 'flora', label: `Өсімдіктер (${allSpecies.filter((s) => s.type === 'flora').length})` },
+              { id: 'all', label: `Барлығы (${allSpecies.length})` },
             ].map((tab) => (
               <button
                 key={tab.id}

@@ -74,7 +74,7 @@ export default function QuizAndStatsSection({ allSpecies }) {
             </h2>
           </div>
           <p className="max-w-lg text-sm leading-relaxed text-[#525B56]">
-            Каталогтағы 40 түрдің сиректік санаттары мен экожүйелер бойынша үлесі және білімді
+            Каталогтағы {allSpecies.length} түрдің сиректік санаттары мен экожүйелер бойынша үлесі және білімді
             бекітуге арналған ғылыми викторина.
           </p>
         </div>

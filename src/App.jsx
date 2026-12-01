@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { FAUNA_SPECIES } from './data/fauna';
-import { FLORA_SPECIES } from './data/flora';
+import { FAUNA_SPECIES, FLORA_SPECIES } from './data/species';
 import Navbar from './components/Navbar';
 import HeroCover from './components/HeroCover';
 import IntroductionSection from './components/IntroductionSection';
@@ -37,23 +36,23 @@ export default function App() {
           {/* 2. Кіріспе (Introduction & 5 Rarity Categories) */}
           <IntroductionSection />
 
-          {/* 3. Жануарлар бөлімі (Fauna Catalog — 20 Rare Animals) */}
+          {/* 3. Жануарлар бөлімі (Fauna Catalog) */}
           <CatalogSection
             id="fauna"
             chapterLabel="III Бөлім • Қазақстан фаунасы"
             title="Жануарлар бөлімі"
-            subtitle="Қазақстанның Қызыл кітабына енген 20 сирек және жойылып кету қаупі төнген омыртқалы жануарлардың ғылыми каталогы."
+            subtitle={`Қазақстанның Қызыл кітабына енген ${FAUNA_SPECIES.length} сирек және жойылып кету қаупі төнген омыртқалы жануарлардың ғылыми каталогы. Фотосуреттер мен дерекқор көрсеткіштері iNaturalist, GBIF және Wikimedia Commons порталдарынан алынған.`}
             speciesList={FAUNA_SPECIES}
             accent="crimson"
             onSelectSpecies={setSelectedSpecies}
           />
 
-          {/* 4. Өсімдіктер бөлімі (Flora Catalog — 20 Rare Plants) */}
+          {/* 4. Өсімдіктер бөлімі (Flora Catalog) */}
           <CatalogSection
             id="flora"
             chapterLabel="IV Бөлім • Қазақстан флорасы"
             title="Өсімдіктер бөлімі"
-            subtitle="Қазақстанның эндемдік, реликт және жойылып кету қаупі төнген 20 бірегей өсімдік түрлерінің ботаникалық каталогы."
+            subtitle={`Қазақстанның эндемдік, реликт және жойылып кету қаупі төнген ${FLORA_SPECIES.length} бірегей өсімдік түрлерінің ботаникалық каталогы. Фотосуреттер мен дерекқор көрсеткіштері iNaturalist, GBIF және Wikimedia Commons порталдарынан алынған.`}
             speciesList={FLORA_SPECIES}
             accent="sage"
             onSelectSpecies={setSelectedSpecies}
