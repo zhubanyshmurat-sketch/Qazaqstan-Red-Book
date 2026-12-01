@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '#qr-hub', label: 'QR-орталық' },
   { href: '#conservation', label: 'Қорғау' },
   { href: '#quiz', label: 'Викторина' },
+  { href: '#authors', label: 'Авторлар' },
   { href: '#conclusion', label: 'Дереккөздер' },
 ];
 

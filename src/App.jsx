@@ -10,6 +10,7 @@ import CuriositiesSection from './components/CuriositiesSection';
 import QrHubSection from './components/QrHubSection';
 import ConservationSection from './components/ConservationSection';
 import QuizAndStatsSection from './components/QuizAndStatsSection';
+import AuthorsSection from './components/AuthorsSection';
 import ConclusionSection from './components/ConclusionSection';
 
 export default function App() {
@@ -78,6 +79,9 @@ export default function App() {
 
           {/* 10. Білімді тексеру / Эко-викторина (Interactive Quiz & Rarity Statistics) */}
           <QuizAndStatsSection allSpecies={allSpecies} />
+
+          {/* Жоба авторлары (Project Authors) */}
+          <AuthorsSection />
 
           {/* 11. Қорытынды және пайдаланылған дереккөздер (Conclusion & Bibliography) */}
           <ConclusionSection onPrintAll={handlePrintAll} />

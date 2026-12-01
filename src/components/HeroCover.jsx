@@ -6,14 +6,14 @@ const N_FAUNA = FAUNA_SPECIES.length;
 const N_FLORA = FLORA_SPECIES.length;
 
 const DEFAULT_AUTHOR_INFO = {
-  authors: 'Биология және экология ғылыми-зерттеу тобы',
+  authors: 'Муслим Жібек, Мақсат Алуа, Мұратқызы Жарқынай, Өскенбай Ұлдай, Парымбек Диана',
   institution: 'Қазақстан Республикасының білім беру мекемесі',
   supervisor: 'Ғылыми жетекші: б.ғ.к., биология пәнінің оқытушысы',
   year: '2026 жыл • Алматы / Астана',
-  note: 'Бұл өрісті «Өңдеу» батырмасы арқылы өз жобаңыздың авторлары мен мекеме деректеріне сәйкес өзгертуге болады.',
+  note: 'Бұл өрісті «Өңдеу» батырмасы арқылы мекеме немесе жетекші деректеріне сәйкес толықтыруға болады.',
 };
 
-const STORAGE_KEY = 'qyzyl_kitap_author_info_v1';
+const STORAGE_KEY = 'qyzyl_kitap_author_info_v2';
 
 export default function HeroCover() {
   const [authorInfo, setAuthorInfo] = useState(() => {
