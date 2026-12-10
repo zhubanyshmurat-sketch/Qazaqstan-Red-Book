@@ -7,7 +7,6 @@ import CatalogSection from './components/CatalogSection';
 import SpeciesModal from './components/SpeciesModal';
 import KazakhstanMapSection from './components/KazakhstanMapSection';
 import CuriositiesSection from './components/CuriositiesSection';
-import QrHubSection from './components/QrHubSection';
 import ConservationSection from './components/ConservationSection';
 import QuizAndStatsSection from './components/QuizAndStatsSection';
 import AuthorsSection from './components/AuthorsSection';
@@ -71,10 +70,7 @@ export default function App() {
             onSelectSpecies={setSelectedSpecies}
           />
 
-          {/* 8. QR-кодтар орталығы (QR Directory & Media Hub) */}
-          <QrHubSection />
-
-          {/* 9. Табиғатты қорғау (Conservation & Protected Areas) */}
+          {/* 8. Табиғатты қорғау (Conservation & Protected Areas) */}
           <ConservationSection />
 
           {/* 10. Білімді тексеру / Эко-викторина (Interactive Quiz & Rarity Statistics) */}

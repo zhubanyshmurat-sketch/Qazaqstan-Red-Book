@@ -37,7 +37,7 @@ export default function AuthorsSection() {
           <div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B91C1C]">
               <Users className="h-3.5 w-3.5" />
-              Шығармашылық-зерттеу тобы
+              X Бөлім • Шығармашылық-зерттеу тобы
             </span>
             <h2 className="font-serif-editorial mt-1.5 text-3xl font-bold text-[#141816] sm:text-4xl">
               Жоба авторлары

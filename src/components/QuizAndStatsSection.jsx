@@ -67,7 +67,7 @@ export default function QuizAndStatsSection({ allSpecies }) {
         <div className="mb-12 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-6 md:flex-row md:items-end">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B91C1C]">
-              X Бөлім • Талдау және интерактивті тексеру
+              IX Бөлім • Талдау және интерактивті тексеру
             </span>
             <h2 className="font-serif-editorial mt-2 text-4xl font-bold text-[#141816] sm:text-5xl">
               Сиректік статистикасы және Эко-викторина

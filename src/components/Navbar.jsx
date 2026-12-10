@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { href: '#flora', label: `Өсімдіктер (${FLORA_SPECIES.length})` },
   { href: '#map', label: 'Карта' },
   { href: '#curiosities', label: 'Деректер' },
-  { href: '#qr-hub', label: 'QR-орталық' },
   { href: '#conservation', label: 'Қорғау' },
   { href: '#quiz', label: 'Викторина' },
   { href: '#authors', label: 'Авторлар' },
